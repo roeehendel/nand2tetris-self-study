@@ -1,0 +1,25 @@
+/**
+ * 16-bit conditional zeroer and negator 
+ * Zeroes and negates a 16 bit input
+ * according to 2 input bits denoted zin,nin
+ */
+
+// Implementation: the ZeroNegate16 manipulates the input as follows:
+
+// if (zin == 1) set out = 0        // 16-bit constant
+// if (nin == 1) set out = !in      // bitwise not
+
+CHIP ZeroNegate16 {
+    IN  
+        in[16],  // 16-bit input     
+        zin, // zero the input?
+        nin; // negate the input?
+
+    OUT 
+        out[16]; // 16-bit output
+
+    PARTS:
+    Mux16(a=in,b=false,sel=zin,out=w1);
+    Not16(in=w1,out=notOut);
+    Mux16(a=w1,b=notOut,sel=nin,out=out);
+}

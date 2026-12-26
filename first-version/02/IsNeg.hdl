@@ -1,0 +1,12 @@
+/**
+ * 16-bit negativity tester: 
+ * ng = 1 if in is negative else 0
+ */
+
+CHIP IsNeg {
+    IN in[16];
+    OUT ng;
+
+    PARTS:
+    And(a=in[15],b=true,out=ng);
+}

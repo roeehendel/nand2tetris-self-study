@@ -1,0 +1,89 @@
+class Wall {
+   static int vx;   // leftwards velocity
+   static int width; // width of walls, in pixels
+
+   field int x; // screen horizontal location of the wall
+   field int holeY; // screen vertical location of the hole in the wall
+   field int holeSize; // size of hole in pixels
+   field boolean wasScored;
+
+   /** Constructs a new Wall with a given hole y and size. */
+   constructor Wall new(int hY, int hSize) {
+      let vx = 2;
+      let width = 30;
+
+      let wasScored = false;
+      let x = 511 - width;
+      let holeY = hY;
+      let holeSize = hSize;
+      do draw();
+      return this;
+   }
+
+   /** Disposes this Wall. */
+   method void dispose() {
+      do Memory.deAlloc(this);
+      return;
+   }
+
+   /** Draws the Wall on the screen. */
+   method void draw() {
+      do Screen.setColor(true);
+      do Screen.drawRectangle(x, 0, x + width, holeY);
+      do Screen.drawRectangle(x, holeY + holeSize, x + width, 255);
+      return;
+   }
+
+   /** Erases the Wall from the screen. */
+   method void erase() {
+      do Screen.setColor(false);
+      do Screen.drawRectangle(0, 0, x + width, 255);
+      return;
+   }
+
+   /** Moves the wall left by the given number of pixels. */
+   method void moveLeft(int pixels) {
+      if (x > pixels) {
+         do Screen.setColor(false);
+         do Screen.drawRectangle((x + width) - pixels, 0, x + width, holeY);
+         do Screen.drawRectangle((x + width) - pixels, holeY + holeSize, x + width, 255);
+         let x = x - pixels;
+         do Screen.setColor(true);
+         do Screen.drawRectangle(x, 0, x + pixels, holeY);
+         do Screen.drawRectangle(x, holeY + holeSize, x + pixels, 255);
+      }
+      return;
+   }
+
+   method void move(int dt) {
+      do moveLeft(vx * dt);
+      return;
+   }
+
+   method int getX() {
+      return x;
+   }
+
+   method int getWidth() {
+      return width;
+   }
+
+   method boolean collidesWith(Player player) {
+      if(((x - player.getWidth()) < player.getX()) & (player.getX() < (x + width))){
+         if((player.getY() < holeY) | ((player.getY() + player.getHeight()) > (holeY + holeSize))){
+            return true;
+         }
+      }
+      return false;
+   }
+
+   method boolean wasScored() {
+      return wasScored;
+   }
+
+   method void setWasScored() {
+      let wasScored = true;
+      return;
+   }
+
+}

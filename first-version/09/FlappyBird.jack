@@ -1,0 +1,192 @@
+class FlappyBird {
+   field int screenWidth, screenHeight;
+   field int distanceBetweenWalls;
+   field int wallHoleSize;
+   field int wallWidth;
+   
+   field Player player; // the player of this game
+   field boolean flap; // whether or not to flap on the next movement
+   field WallQueue walls;
+   field int score;
+
+   /** Constructs a new Player Game. */
+   constructor FlappyBird new() {
+      // calculate and store numerical parameters
+      var int playerSize;
+      var int maxNWalls;
+      let screenWidth = 512;
+      let screenHeight = 256;
+      let playerSize = 20;
+      let distanceBetweenWalls = 200;
+      let wallHoleSize = 80;
+      let maxNWalls = screenWidth / distanceBetweenWalls + 1;
+      let score = 0;
+
+      // don't flap at the beginning
+      let flap = false;
+
+      // initialize a player
+      let player = Player.new((screenWidth / 2) - (playerSize / 2), (screenHeight / 2) - (playerSize / 2), playerSize);
+      
+      // initizlize wall queue and a single wall
+      let walls = WallQueue.new(maxNWalls);
+      do walls.push(Wall.new(80, wallHoleSize));
+
+      return this;
+   }
+
+   /** Disposes this game. */
+   method void dispose() {
+      do player.dispose();
+      do Memory.deAlloc(this);
+      return;
+   }
+
+   /** Moves the player in the current direction. */
+   method void move() {
+      var Array wallsArray;
+      var Wall wall;
+      var int i;
+      if(flap) {
+         do player.flap();
+         let flap = false;
+      }
+
+      do player.move(1);
+      
+      let wallsArray = walls.getArray();
+      let i = 0;
+      while(i < walls.getMaxSize()) {
+         let wall = wallsArray[i];
+         if(~(wall = null)) {
+            do wall.move(2);
+         }
+         let i = i + 1;
+      }
+
+      do Sys.wait(25);  // delays the next movement
+      return;
+   }
+
+   method void updateWalls() {
+      var int newWallHoleY;
+      var Wall wall;
+      let wall = walls.tail();
+      // if last wall reached the distance between walls from the right, create new wall
+      if((screenWidth - wall.getX()) > distanceBetweenWalls) {
+         let newWallHoleY = 40 + Helpers.mod(Helpers.mod(score, 16) * Helpers.mod(score, 16) * 100, screenHeight - wallHoleSize - 80);
+         do walls.push(Wall.new(newWallHoleY, wallHoleSize));
+      }
+      // if first wall reached the end of the screen, pop it from the queue
+      let wall = walls.head();
+      if(wall.getX() < 10) {
+         let wall = walls.pop();
+         do wall.erase();
+         do wall.dispose();
+      }
+      return;
+   }
+
+   method boolean detectWallCollisions() {
+      var Array wallsArray;
+      var Wall wall;
+      var int i;
+
+      let wallsArray = walls.getArray();
+      let i = 0;
+      while(i < walls.getMaxSize()) {
+         let wall = wallsArray[i];
+         if(~(wall = null)) {
+            if(wall.collidesWith(player)){
+               return true;
+            }
+
+            // if it passed the player, increase score
+            if((wall.getX() + wall.getWidth()) < player.getX()) {
+               if(~(wall.wasScored())){
+                  let score = score + 1;
+                  do wall.setWasScored();
+               }
+            }
+         }
+         let i = i + 1;
+      }
+      return false;
+   }
+
+   method void gameOver() {
+      // do Screen.clearScreen();
+      do Output.moveCursor(10, 22);
+      do Output.printString("Game Over!");
+      do Output.moveCursor(11, 22);
+      do Output.printString("Your score was: ");
+      do Output.printInt(score);
+      return;
+   }
+
+   method void printScore() {
+      do Output.moveCursor(0, 0);
+      do Output.printString("Score: ");
+      do Output.printInt(score);
+      return;
+   }
+
+   method void openingScreen() {
+      var int key;
+      do Output.moveCursor(6, 10);
+      do Output.printString("Flappy Square");
+      do Output.moveCursor(7, 10);
+      do Output.printString("Press the spacebar to start");
+      while (~(key = 32)) {
+         let key = Keyboard.keyPressed();
+      }
+      do Screen.setColor(false);
+      do Screen.drawRectangle(0, 0, 300, 200);
+      return;
+   }
+
+   /** Runs the game: handles the user's inputs and moves the player accordingly */
+   method void run() {  
+      var char key;  // the key currently pressed by the user
+      var boolean exit;
+      let exit = false;
+      
+      do openingScreen();
+
+      while (~exit) {
+         // waits for a key to be pressed
+         while (key = 0) {
+            let key = Keyboard.keyPressed();
+
+            // Update and move objects, print score
+            do updateWalls();
+            do move();
+            do printScore();
+               
+            // Detect game ending scenarios
+            if (player.hadHitTheGround()) {
+               do gameOver();
+               return;
+            }
+
+            if(detectWallCollisions()) {
+               do gameOver();
+               return;
+            }
+         }
+
+         if (key = 81)  { let exit = true; }   // q key
+         if (key = 32) { let flap = true; }    // space bar
+
+         // waits for the key to be released
+         while (~(key = 0)) {
+            let key = Keyboard.keyPressed();
+            do move();
+         }
+     } // while
+     return;
+   }
+}
+
+
+

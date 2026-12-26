@@ -1,0 +1,22 @@
+<blanked login>
+===============================================================================
+Roee Hendel, ID <blanked id number>, <blanked email>
+===============================================================================
+
+                           Project 1 - Elementary Logic Gates	
+                           ----------------------------------
+                             
+
+Submitted Files
+---------------
+README - this file
+
+Assembler, Makefile
+
+assembler.py - the main program
+modules\code.py - the code module
+modules\parser.py - the parser module
+modules\symbol_table.py - the symbol table module
+
+Remarks
+-------

@@ -1,0 +1,28 @@
+<blanked login>
+===============================================================================
+Roee Hendel, ID <blanked id number>, <blanked email>
+===============================================================================
+
+                           Project 5: Computer Architecture	
+                           --------------------------------
+                             
+
+Submitted Files
+---------------
+README - This file.
+CPU.hdl - The CPU chip.
+Memory.hdl - The Memory chip.
+Computer.hdl - The Computer chip.
+
+CpuMul.hdl - The CpuMul chip.
+ExtendAlu.hdl - The ExtendAlu chip.
+
+
+// Chips I added
+
+IsNeg.hdl - A chip that determines the sign of a 16 bit number.
+Or16Way.hdl - A 16-way or chip.
+JumpControl.hdl - A chip that determines if a jump should occur
+
+Remarks
+-------
