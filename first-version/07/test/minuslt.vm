@@ -1,0 +1,70 @@
+// 0
+push constant 30000
+push constant 20000
+lt
+
+// -1
+push constant 20000
+push constant 30000
+lt
+
+// -1
+push constant 20000
+neg
+push constant 30000
+lt
+
+// 0
+push constant 20000
+push constant 30000
+neg
+lt
+
+// -1
+push constant 30000
+neg
+push constant 20000
+lt
+
+// 0
+push constant 30000
+push constant 20000
+neg
+lt
+
+// 0
+push constant 20000
+push constant 20000
+lt
+
+// 0
+push constant 20000
+neg
+push constant 20000
+neg
+lt
+
+// 0
+push constant 10000
+neg
+push constant 20000
+neg
+lt
+
+// -1
+push constant 20000
+neg
+push constant 10000
+neg
+lt
+
+// 0
+push constant 0
+push constant 10000
+neg
+lt
+
+// -1
+push constant 0
+push constant 10000
+lt

@@ -1,0 +1,107 @@
+class Player {
+   static int g;   // gravity acceleration
+   static int flapVeloctiy; // upwards velocity after flap
+   
+   field int x, y; // screen location of the Player's top-left corner
+   field int size; // length of this Player, in pixels
+   field int vy;   // upwards velocity
+   field boolean hitTheGround;
+
+   /** Constructs a new Player with a given location and size. */
+   constructor Player new(int Ax, int Ay, int Asize) {
+      let g = -1;
+      let flapVeloctiy = 10;
+
+      let x = Ax;
+      let y = Ay;
+      let vy = 0;
+      let size = Asize;
+      let hitTheGround = false;
+
+      do draw();
+      return this;
+   }
+
+   /** Disposes this Player. */
+   method void dispose() {
+      do Memory.deAlloc(this);
+      return;
+   }
+
+   /** Draws the Player on the screen. */
+   method void draw() {
+      do Screen.setColor(true);
+      do Screen.drawRectangle(x, y, x + size, y + size);
+      return;
+   }
+
+   /** Erases the Player from the screen. */
+   method void erase() {
+      do Screen.setColor(false);
+      do Screen.drawRectangle(x, y, x + size, y + size);
+      return;
+   }
+
+   /** Moves the player vertically by the given number of pixels (negative is down) */
+   method void moveVertically(int pixels) {
+      var int pixelsAbs;
+      let pixelsAbs = Math.abs(pixels);
+      if (pixels > 0) {
+         if((y - pixels) > 0) {
+            do Screen.setColor(false);
+            do Screen.drawRectangle(x, (y + size) - pixelsAbs, x + size, y + size);
+            let y = y - pixelsAbs;
+            do Screen.setColor(true);
+            do Screen.drawRectangle(x, y, x + size, y + pixelsAbs);
+         }
+      } else {
+         if(y + size + pixelsAbs > 255) {
+            do Screen.setColor(false);
+            do Screen.drawRectangle(x, y, x + size, y + size);
+            do Screen.setColor(true);
+            do Screen.drawRectangle(x, 255-size, x + size, 255);
+            let hitTheGround = true;
+            return;
+         }
+         do Screen.setColor(false);
+         do Screen.drawRectangle(x, y, x + size, y + pixelsAbs);
+         let y = y + pixelsAbs;
+         do Screen.setColor(true);
+         do Screen.drawRectangle(x, (y + size) - pixelsAbs, x + size, y + size);
+      }
+      return;
+   }
+
+   method void move(int dt) {
+      var int dy;
+      let vy = vy + (g * dt);
+      let dy = (vy * dt);
+      do moveVertically(dy);
+      return;
+   }
+
+   method void flap() {
+      let vy = flapVeloctiy;
+      return;
+   }
+
+   method boolean hadHitTheGround() {
+      return hitTheGround;
+   }
+
+   method int getY() {
+      return y;
+   }
+
+   method int getX() {
+      return x;
+   }
+
+   method int getWidth() {
+      return size;
+   }
+
+   method int getHeight() {
+      return size;
+   }
+}

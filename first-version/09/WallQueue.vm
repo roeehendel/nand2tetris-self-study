@@ -1,0 +1,184 @@
+function WallQueue.new 0
+push constant 4
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 3
+push this 3
+call Array.new 1
+pop this 0
+push constant 1
+neg
+pop this 1
+push constant 1
+neg
+pop this 2
+push pointer 0
+return
+function WallQueue.head 0
+push argument 0
+pop pointer 0
+push this 1
+push constant 1
+neg
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 1
+push this 0
+add
+pop pointer 1
+push that 0
+return
+label IF_FALSE0
+push constant 0
+return
+function WallQueue.tail 0
+push argument 0
+pop pointer 0
+push this 2
+push constant 1
+neg
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 2
+push this 0
+add
+pop pointer 1
+push that 0
+return
+label IF_FALSE0
+push constant 0
+return
+function WallQueue.push 1
+push argument 0
+pop pointer 0
+push this 2
+push constant 1
+add
+push this 3
+call Helpers.mod 2
+pop local 0
+push this 1
+push constant 1
+neg
+eq
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push constant 0
+pop this 1
+push constant 0
+pop this 2
+push this 2
+push this 0
+add
+push argument 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+goto IF_END0
+label IF_FALSE0
+push local 0
+push this 1
+eq
+not
+if-goto IF_TRUE1
+goto IF_FALSE1
+label IF_TRUE1
+push local 0
+pop this 2
+push this 2
+push this 0
+add
+push argument 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+label IF_FALSE1
+label IF_END0
+push constant 0
+return
+function WallQueue.pop 3
+push argument 0
+pop pointer 0
+push this 1
+pop local 1
+push this 1
+push constant 1
+add
+push this 3
+call Helpers.mod 2
+pop local 0
+push this 1
+push constant 1
+neg
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push local 0
+pop this 1
+push local 1
+push this 0
+add
+pop pointer 1
+push that 0
+pop local 2
+push local 2
+return
+label IF_FALSE0
+push constant 0
+return
+function WallQueue.size 0
+push argument 0
+pop pointer 0
+push this 2
+push this 1
+gt
+if-goto IF_TRUE0
+goto IF_FALSE0
+label IF_TRUE0
+push this 1
+push this 2
+sub
+push constant 1
+add
+return
+goto IF_END0
+label IF_FALSE0
+push this 2
+push constant 1
+add
+push this 3
+add
+push this 1
+sub
+return
+label IF_END0
+function WallQueue.getMaxSize 0
+push argument 0
+pop pointer 0
+push this 3
+return
+function WallQueue.dispose 0
+push argument 0
+pop pointer 0
+push this 0
+call Array.dispose 1
+pop temp 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return
+function WallQueue.getArray 0
+push argument 0
+pop pointer 0
+push this 0
+return

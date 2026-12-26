@@ -1,0 +1,85 @@
+class WallQueue {
+   field Array elements;
+   field int head;
+   field int tail;
+   field int maxSize;
+
+   /** Constructs a new wall Queue with a given max size */
+   constructor WallQueue new(int maxS) {
+      let maxSize = maxS;
+      let elements = Array.new(maxSize);
+      let head = -1;
+      let tail = -1;
+
+      return this;
+   }
+
+   method Wall head() {
+      if(head > -1){
+         return elements[head];
+      }
+      return null;
+   }
+
+   method Wall tail() {
+      if(tail > -1){
+         return elements[tail];
+      }
+      return null;
+   }
+
+   method void push(Wall wall) {
+      var int newTailPos;
+      let newTailPos = Helpers.mod((tail + 1), maxSize);
+      if(head = -1) {
+         let head = 0;
+         let tail = 0;
+         let elements[tail] = wall;
+      } else {
+         if(~(newTailPos = head)) {
+            let tail = newTailPos;
+            let elements[tail] = wall;
+         }
+      }
+      return;
+   }
+
+   method Wall pop() {
+      var int newHeadPos;
+      var int oldHeadPos;
+      var Wall wall;
+
+      let oldHeadPos = head;
+      let newHeadPos = Helpers.mod((head + 1), maxSize);
+      if((head > -1)) {
+         let head = newHeadPos;
+         let wall = elements[oldHeadPos];
+         return wall;
+      }
+      return null;
+   }
+
+   method int size() {
+      if(tail > head) {
+         return head - tail + 1;
+      } else {
+         return tail + 1 + maxSize - head;
+      }
+   }
+
+   method int getMaxSize() {
+      return maxSize;
+   }
+
+   /** Disposes this Queue. */
+   method void dispose() {
+      do elements.dispose();
+      do Memory.deAlloc(this);
+      return;
+   }
+
+   method Array getArray() {
+      return elements;
+   }
+
+}

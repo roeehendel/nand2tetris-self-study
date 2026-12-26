@@ -1,0 +1,27 @@
+CHIP JumpControl {
+
+    IN  acbit,      // a/c bit of instruciton
+        ng,         // ng output of alu
+        zr,         // zr output of alu
+        j1,         // j1 bit of instruciton
+        j2,         // j2 bit of instruciton
+        j3;         // j3 bit of instruciton
+
+
+    OUT jump;        // Should jump?
+
+    PARTS:
+
+    And(a=j1,b=ng,out=w1);
+    And(a=j2,b=zr,out=w2);
+    Not(in=ng,out=notNg);
+    Not(in=zr,out=notZr);
+    And(a=notZr,b=notNg,out=pos);
+    And(a=j3,b=pos,out=w3);
+
+    Or(a=w1,b=w2,out=v1);
+    Or(a=v1,b=w3,out=j);
+
+    And(a=acbit,b=j,out=jump);
+
+}

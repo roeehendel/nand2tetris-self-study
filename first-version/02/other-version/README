@@ -1,0 +1,30 @@
+<blanked login>
+===============================================================================
+Roee Hendel, ID <blanked id number>, <blanked email>
+===============================================================================
+
+                           Project 2 - Combinational Chips	
+                           -------------------------------
+                             
+
+Submitted Files
+---------------
+README - This file.
+Add16.hdl - The Add16 chip.
+ALU.hdl - The Arithmetic Logic Unit.
+FullAdder.hdl - The Full-Adder chip.
+HalfAdder.hdl - The Half-Adder chip.
+Inc16.hdl - The incremenration chip.
+Mul.hdl - The multiplication chip.
+ShiftLeft.hdl - The Shift-Left chip.
+ShiftRight.hdl - The Shift-Right chip.
+
+// Chips I added
+
+IsNeg.hdl - A chip that determines the sign of a 16 bit number.
+Repeat16.hdl - A chip that takes a single bit and repeats it to 16 bits.
+ZeroNegate16.hdl - A chip that handles negation and zeroing in the ALU.
+Or16Way.hdl - A 16-way or chip.
+
+Remarks
+-------
